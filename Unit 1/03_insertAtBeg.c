@@ -1,0 +1,34 @@
+#include <stdio.h>
+#define MAX_SIZE 100
+
+void displayArr(int arr[], int size)
+{
+    for (int i = 0; i < size; i++)
+    {
+        printf("%d ", arr[i]);
+    }
+    printf("\n");
+}
+
+void insertAtBeg(int arr[], int *size, int element)
+{
+    for (int i = *size; i > 0; i--)
+    {
+        arr[i] = arr[i - 1];
+    }
+    arr[0] = element;
+    (*size)++;
+}
+int main()
+{
+    int size = 5;
+    int arr[MAX_SIZE] = {11, 12, 13, 14, 15};
+
+    displayArr(arr, size);
+
+    insertAtBeg(arr, &size, 99);
+
+    displayArr(arr, size);
+
+    return 0;
+}
